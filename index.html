@@ -255,9 +255,11 @@ use their knowledge of thermodynamics and fluid mechanics to develop efficient a
   function displayTotalWordCount() {
     // Calculate word count for each section and accumulate the total
     const IntroductionCount = displayWordCount("Introduction_InText");
-    const AnalysisCount = displayWordCount("Analysis_InText");
+    const How_turbochargers_work_Count = displayWordCount("How_turbochargers_work_InText");
+    const Power_and_Torque_Count = displayWordCount("Power and_Torque_InText");
+    const ConclusionCount = displayWordCount("Conclusion_InText");
     // Calculate the sum of all selected sections
-    const totalWordCount = IntroductionCount + AnalysisCount;
+    const totalWordCount = IntroductionCount + How_turbochargers_work_Count + Power_and_Torque_Count + ConclusionCount;
     // Display the total word count
     document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
   }
