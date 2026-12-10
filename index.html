@@ -237,42 +237,58 @@ use their knowledge of thermodynamics and fluid mechanics to develop efficient a
   <!-- ////////////////////////////// Word count function ////////////////////////////// -->
   <!-- //////////////////////////////////////////////////////////////////////////////// -->
 <!-- Placeholder for total word count -->
-<p id="totalWordCount"></p>
-<hr>
+<h3>Article Word Count</h3>
+
+<p id="totalWordCount">Calculating...</p>
+
 <script>
 
-// Function to calculate word count
 function displayWordCount(sectionId) {
 
-    const text = document.getElementById(sectionId).textContent;
+    const section = document.getElementById(sectionId);
 
-    const wordArray = text.trim().split(/\s+/);
+    if (!section) {
+        console.error("Section not found: " + sectionId);
+        return 0;
+    }
 
-    const wordCount = text.trim() === "" ? 0: wordArray.length;
+    const text = section.textContent.trim();
 
-    return wordCount;
+    if (text === "") {
+        return 0;
+    }
+
+    return text.split(/\s+/).length;
 }
 
-// Function to calculate total word count
+
 function displayTotalWordCount() {
 
-    const IntroductionCount = displayWordCount("Introduction_InText");
+    const IntroductionCount =
+        displayWordCount("Introduction_InText");
 
-    const How_Turbochargers_Work_Count = displayWordCount("How_Turbochargers_Work_InText");
+    const How_Turbochargers_Work_Count =
+        displayWordCount("How_Turbochargers_Work_InText");
 
-    const Power_and_Torque_Count = displayWordCount("Power_and_Torque_InText");
+    const Power_and_Torque_Count =
+        displayWordCount("Power_and_Torque_InText");
 
-    const ConclusionCount = displayWordCount("Conclusion_InText");
+    const ConclusionCount =
+        displayWordCount("Conclusion_InText");
 
-    // Calculate total
-    const totalWordCount = IntroductionCount + How_Turbochargers_Work_Count + Power_and_Torque_Count + ConclusionCount;
 
-    // Display total
+    const totalWordCount =
+        IntroductionCount +
+        How_Turbochargers_Work_Count +
+        Power_and_Torque_Count +
+        ConclusionCount;
+
+
     document.getElementById("totalWordCount").innerText =
-        `Total word count: ${totalWordCount}`;
+        "Total word count: " + totalWordCount;
+
 }
 
-// Run when page loads
-window.addEventListener("load", displayTotalWordCount);
+document.addEventListener("DOMContentLoaded", displayTotalWordCount);
 
 </script>
