@@ -266,58 +266,36 @@ engines.
   <!-- ////////////////////////////// Word count function ////////////////////////////// -->
   <!-- //////////////////////////////////////////////////////////////////////////////// -->
 <!-- Placeholder for total word count -->
-<h3>Article Word Count</h3>
-
-<p id="totalWordCount">Calculating...</p>
-
+<p id="totalWordCount"></p>
+<hr>
 <script>
-
-function displayWordCount(sectionId) {
-
-    const section = document.getElementById(sectionId);
-
-    if (!section) {
-        console.error("Section not found: " + sectionId);
-        return 0;
-    }
-
-    const text = section.textContent.trim();
-
-    if (text === "") {
-        return 0;
-    }
-
-    return text.split(/\s+/).length;
-}
-
-
-function displayTotalWordCount() {
-
-    const IntroductionCount =
-        displayWordCount("Introduction_InText");
-
-    const How_Turbochargers_Work_Count =
-        displayWordCount("How_Turbochargers_Work_InText");
-
-    const Power_and_Torque_Count =
-        displayWordCount("Power_and_Torque_InText");
-
-    const ConclusionCount =
-        displayWordCount("Conclusion_InText");
-
-
-    const totalWordCount =
-        IntroductionCount +
-        How_Turbochargers_Work_Count +
-        Power_and_Torque_Count +
-        ConclusionCount;
-
-
-    document.getElementById("totalWordCount").innerText =
-        "Total word count: " + totalWordCount;
-
-}
-
-document.addEventListener("DOMContentLoaded", displayTotalWordCount);
-
+  // Function to calculate and display word count for a specified section
+  function displayWordCount(sectionId, outputId) {
+    // Get the text content from the specified section
+    const text = document.getElementById(sectionId).textContent;
+    // Split text into words based on spaces and filter out any empty strings
+    const wordArray = text.trim().split(/\s+/);
+    // Count the words
+    const wordCount = wordArray.length;
+    // Return the word count for summing purposes
+    return wordCount;
+  }
+  // Function to calculate and display total word count from selected sections
+  function displayTotalWordCount() {
+    // Calculate word count for each section and accumulate the total
+    const IntroductionCount = displayWordCount("Introduction_InText");
+    const TurbochargerCount = displayWordCount("How_Turbochargers_Work_InText");
+    const PowerCount = displayWordCount("Power_and_Torque_InText");
+    const ConclusionCount = displayWordCount("Conclusion_InText");
+    // Calculate the sum of all selected sections
+    const totalWordCount = IntroductionCount + TurbochargerCount + PowerCount + ConclusionCount +;
+    // Display the total word count
+    document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+  }
+  // Run the function for specific sections and display total count when the page loads
+  window.onload = displayTotalWordCount;
 </script>
+   
+    
+    
+
