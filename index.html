@@ -36,49 +36,8 @@
    <style>
    .myslides {display:none;}
    </style>
-<head>
-  <title>Alert Input Text</title>
-</head>
-<body>
-  <input type="text" id="textInput" placeholder="Enter text">
-  <button id="alertButton">Show alert</button>
-
-  <script>
-    var input = document.getElementById("textInput");
-    var button = document.getElementById("alertButton");
-    function showAlert() {
-      var inputText = input.value;
-      alert("You entered: " + inputText);
-    }
-    button.addEventListener("click", showAlert);
-  </script>
-</body>
-     <head>
-<title>Change Button Colour</title>
-</head>
-<body>
-<button id="colorButton">Click me to change colour</button>
-<script>
-// Get a reference to the button element
-var button = document.getElementById("colorButton");
-// Function to change the button color
-function changeColor() {
-// Generate a random color (hexadecimal)
-var randomColor = "#" + Math.floor(Math.random()*16777215).toString(16);
-// Set the button's background color to the random color
-button.style.backgroundColor = randomColor;
-}
-// Add a click event listener to the button
-button.addEventListener("click", changeColor);
-</script>
-</body>
-
 <video src="freecompress-Conferenceproject.mp4" width="800" height="450" controls>
 </video>
-
-
-
-
      
 <h2 id="Abstract">Abstract</h2>
 
@@ -295,8 +254,6 @@ engines.
   // Run the function for specific sections and display total count when the page loads
     window.onload = displayTotalWordCount;
 </script>
-</body> 
-</html>
     
     
 
